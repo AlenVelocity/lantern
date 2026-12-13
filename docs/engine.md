@@ -102,6 +102,26 @@ Use [Gait](../src/gait.ts) to synchronize audio, camera motion and contact effec
 
 `npm test` covers [map transitions](../test/director.test.ts) and [reflection culling and camera reprojection](../test/reflection.test.ts). For changes to rendering or simulation, compare the same camera path on both revisions. See [performance measurements](performance.md) for test conditions and limitations.
 
+## Wind and foliage
+
+Run `npm run dev` and visit `/foliage.html` for a terrain-following meadow with a wind speed control. Share one wind object across patches and advance it once per frame, including when the same scene renders into a mirror.
+
+```ts
+import { Wind, foliageMaterial, meadow } from '@nyaughh/lantern'
+
+const wind = new Wind()
+wind.velocity.value.set(1, 0.25)
+const grass = foliageMaterial({ wind, bend: 0.25 })
+world.scene.add(meadow(grass, { width: 10, depth: 6, count: 8000, seed: 3 }))
+world.onFrame = dt => wind.advance(dt)
+```
+
+Patch dimensions, bend and ground height are in metres. The ground callback receives local X and Z. Divide a large field into patches so Three.js can cull them individually. If the host scrolls scenery by negative X instead of moving a camera, pass the positive distance travelled as the second argument of `advance`. The third argument compensates Z movement. Set velocity to zero for still air.
+
+Use `foliagePatch(count, material, place, segments, padding)` for authored plants. The callback receives the instance index, an identity matrix and a white tint. Write the matrix translation at the stem, with X spanning its width and Y spanning its height. The values are copied immediately. Supply an sRGB RGBA texture as `map` for cutout leaves instead of tapered blades. The shader uses vertex tint, forward light transmission and scene fog. It does not sample the shadow map or cast animated shadows. Use simplified static casters for cached lighting.
+
+Padding expands the bounding sphere in local metres. Allow at least `1.31 * abs(bend) * wind.velocity.value.length()` divided by the smallest world scale of the patch. The default is one metre. Dispose detached patches, their geometry and any owned materials and textures after their final use.
+
 ## Using an existing Three.js camera
 
 Import `Pipeline` and `Lighting` from `@nyaughh/lantern` when the host owns movement,
