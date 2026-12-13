@@ -6,6 +6,12 @@ Lantern provides the renderer, movement, collision boxes, interaction targeting,
 
 The engine repository includes that gallery. Akane Shrine and Low Water are separate game scenes you can [play online](https://3d.lh3k.dev/).
 
+## Adaptive resolution on low-refresh displays
+
+If a host measures frame intervals during loading, it can call `world.budget.calibrate(intervals)` before rendering. Pass at least six consecutive intervals in seconds from unloaded, visible `requestAnimationFrame` callbacks. For example, a browser running at 30 Hz can deliver a frame every 33 ms even on an empty page. Calibration preserves resolution at that cadence and still lowers it when rendering misses deadlines.
+
+The hint is optional. Avoid measuring the scene itself because a heavy scene could look like a capped browser. A sustained increase in frame rate clears the hint. Call `calibrate([])` to clear it manually.
+
 ## Quickstart
 
 Use Node.js 22.12 or newer with npm. Run these commands in a terminal to generate a clean project, then open the local address printed by Vite.

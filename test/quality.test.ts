@@ -55,3 +55,33 @@ test('adaptive reaches its floor on sustained load and fixed modes never resize'
     assert.equal(q.scale, scale)
   }
 })
+
+test('unloaded 30 Hz callbacks preserve detail while renders that miss deadlines still downscale', () => {
+  const q = new Budget()
+  q.calibrate([0.033, 0.034, 0.033, 0.068, 0.033, 0.034, 0.033, 0.033])
+  assert.equal(run(q, 300, 30), 0)
+  assert.equal(q.scale, 1)
+  assert.ok(run(q, 300, 15) > 0)
+  assert.equal(q.scale, 0.55)
+})
+
+test('short, stalled or irregular samples cannot hide a slow renderer', () => {
+  for (const intervals of [
+    [1 / 30, 1 / 30],
+    [0, NaN, Infinity, ...Array(5).fill(1 / 30)],
+    Array(10).fill(0.2),
+    [0.017, 0.033, 0.041, 0.025, 0.033, 0.016, 0.034, 0.023],
+  ]) {
+    const q = new Budget()
+    q.calibrate(intervals)
+    run(q, 140, 30)
+    assert.equal(q.scale, 0.55)
+  }
+})
+
+test('faster callbacks retire a previous frame cap', () => {
+  const q = new Budget()
+  q.calibrate(Array(10).fill(1 / 30))
+  assert.equal(run(q, 160, 60), 0)
+  assert.ok(run(q, 160, 30) > 0)
+})
