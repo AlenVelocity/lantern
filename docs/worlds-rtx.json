@@ -1,0 +1,33 @@
+{
+  "url": "http://127.0.0.1:4173/?bench=1",
+  "chrome": "158.0.8127.108",
+  "discrete": true,
+  "quality": "high",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "dpr": 1,
+  "warmupSeconds": 3,
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "draws": 66,
+  "triangles": 440926,
+  "minWidth": 1920,
+  "minHeight": 1080,
+  "peakDraws": 107,
+  "peakTriangles": 679930,
+  "frames": 2858,
+  "elapsedMs": 15000.1,
+  "maxBacklog": 5,
+  "fenceMs": 4.1,
+  "fps": 190.48,
+  "frameMs": {
+    "median": 4.2,
+    "p95": 12.5,
+    "p99": 25
+  },
+  "framesOver25ms": 23,
+  "errors": []
+}

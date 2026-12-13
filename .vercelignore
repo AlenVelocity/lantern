@@ -1,0 +1,9 @@
+node_modules
+.env*
+.git
+site
+gallery
+dist
+web-dist
+*.tgz
+*.log

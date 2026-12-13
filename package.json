@@ -1,0 +1,83 @@
+{
+  "name": "@nyaughh/lantern",
+  "version": "0.4.2",
+  "description": "An embeddable first-person WebGL world engine with baked probe lighting for Three.js",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "SOUNDS.md",
+    "scripts/create.mjs",
+    "starter.html",
+    "examples/starter.ts",
+    "tsconfig.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./bake": {
+      "types": "./dist/bake.d.ts",
+      "import": "./dist/bake.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --open /starter.html",
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "build": "npm run check && npm run build:lib && vite build",
+    "build:web": "npm run build && node scripts/website.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "prepack": "npm run build:lib",
+    "create": "node scripts/create.mjs",
+    "format": "prettier --write src examples test scripts vite.config.ts --ignore-unknown",
+    "test:hdr": "node scripts/hdr-test.mjs",
+    "bench": "node scripts/benchmark.mjs"
+  },
+  "peerDependencies": {
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/oswald": "^5.3.1",
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.184.0",
+    "@webgpu/types": "^0.1.74",
+    "marked": "^15.0.12",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "three": "^0.184.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "author": "Nyaughh",
+  "homepage": "https://lantern.lh3k.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nyaughh/lantern.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nyaughh/lantern/issues"
+  },
+  "bin": {
+    "create-lantern": "./scripts/create.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "three",
+    "threejs",
+    "webgl2",
+    "game-engine",
+    "first-person",
+    "typescript"
+  ]
+}

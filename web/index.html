@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10110e" />
+    <title>Lantern — Open-source engine for Three.js</title>
+    <meta
+      name="description"
+      content="A first-person engine built on Three.js. Walk through Akane Shrine and Low Water, inspect the geometry, and start building with the MIT-licensed TypeScript engine."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="media/forest.webp" />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/anton.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/oswald.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/manrope.woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5 3 21 12 5 21Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.8" d="M8 4v16M16 4v16" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="1" />
+        <path d="M15 5V3H3v12h2" />
+      </symbol>
+      <symbol id="handle" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5" /></symbol>
+    </svg>
+    <main>
+      <section class="hero" id="top" aria-label="Lantern engine">
+        <div class="footage" aria-hidden="true">
+          <video
+            class="current"
+            poster="media/forest.webp"
+            muted
+            playsinline
+            loop
+            preload="none"
+            data-src="media/forest.mp4"
+          ></video>
+          <video
+            muted
+            playsinline
+            loop
+            preload="none"
+            data-poster="media/marine.webp"
+            data-src="media/marine.mp4"
+          ></video>
+        </div>
+        <header>
+          <nav aria-label="Main">
+            <a href="#demos">Demos</a><a href="#engine">Engine</a><a href="#start">Quickstart</a
+            ><a href="engine.html" class="guide">Docs</a>
+          </nav>
+          <div class="get">
+            <a class="source" href="https://github.com/Nyaughh/lantern"
+              ><svg><use href="#out" /></svg>GitHub</a
+            >
+          </div>
+        </header>
+        <div class="lead">
+          <h1>Lantern</h1>
+          <p>An open-source engine for walkable<br />3D worlds, built on Three.js.</p>
+          <div class="actions">
+            <a
+              class="launch"
+              id="launch"
+              href="https://3d.lh3k.dev/?map=shrine"
+              aria-label="Play Akane Shrine"
+              >Play demo <svg><use href="#out" /></svg
+            ></a>
+            <button id="watch" aria-haspopup="dialog">
+              <svg><use href="#play" /></svg> Watch film
+            </button>
+          </div>
+        </div>
+        <div class="showcase">
+          <div class="scenes" role="group" aria-label="Choose a demo">
+            <button data-map="shrine" aria-pressed="true"><span>01</span> Akane Shrine</button>
+            <button data-map="hall" aria-pressed="false"><span>02</span> Low Water</button>
+          </div>
+          <button id="motion" aria-label="Pause background" title="Pause background">
+            <svg><use href="#pause" /></svg>
+          </button>
+        </div>
+      </section>
+      <section class="section demos" id="demos">
+        <div class="section-top">
+          <h2>Playable worlds</h2>
+          <span>01 &nbsp;/&nbsp; Demos</span>
+        </div>
+        <div class="worlds">
+          <article>
+            <a href="https://3d.lh3k.dev/?map=shrine"
+              ><div class="image">
+                <img
+                  src="media/pagoda.webp"
+                  width="1440"
+                  height="810"
+                  loading="lazy"
+                  alt="A stone lantern on the path to the pagoda"
+                /><span
+                  ><svg><use href="#out" /></svg
+                ></span>
+              </div>
+              <h3>Akane Shrine</h3></a
+            >
+            <p>
+              Follow the lanterns up the mountain. Face the offering box at the prayer hall and press E or
+              tap the prompt.
+            </p>
+          </article>
+          <article>
+            <a href="https://3d.lh3k.dev/?map=hall"
+              ><div class="image">
+                <img
+                  src="media/sun.webp"
+                  width="1440"
+                  height="810"
+                  loading="lazy"
+                  alt="Sunlight reflected in a tidal pool at the marine station"
+                /><span
+                  ><svg><use href="#out" /></svg
+                ></span>
+              </div>
+              <h3>Low Water</h3></a
+            >
+            <p>
+              Wade through the tidal hall, find the sea deck and look through the viewer to see the
+              lighthouse up close.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="section engine" id="engine">
+        <div class="section-top">
+          <h2>Under the surface</h2>
+          <span>02 &nbsp;/&nbsp; Engine</span>
+        </div>
+        <div class="inspect" style="--cut: 34%">
+          <img
+            src="media/final.webp"
+            width="1440"
+            height="810"
+            loading="lazy"
+            alt="A sunlit path lined with red maples at Akane Shrine"
+          />
+          <img class="wire" src="media/final-mesh.webp" width="1440" height="810" loading="lazy" alt="" />
+          <div class="slider">
+            <i
+              ><svg><use href="#handle" /></svg
+            ></i>
+          </div>
+          <input
+            id="split"
+            type="range"
+            min="0"
+            max="100"
+            value="34"
+            aria-label="Compare the wireframe on the left with the finished scene on the right"
+          />
+        </div>
+        <div class="details">
+          <h3>From mesh to mountain</h3>
+          <div>
+            <p>
+              Drag across the gate to see the geometry beneath it. Both worlds use shapes built in
+              TypeScript, with scanned textures and skies from
+              <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a>.
+            </p>
+            <details open>
+              <summary>Lighting</summary>
+              <p>
+                Lantern traces bounced light ahead of time. The station fits 19,129 light probes and a
+                surface atlas into a single 723 kB file. The browser samples that light as you move.
+              </p>
+            </details>
+            <details>
+              <summary>Movement and sound</summary>
+              <p>
+                The first-person controller runs at 90 physics steps per second. Footsteps follow the
+                distance you travel. Switch from a stone path to wet tiles and the same contact event can
+                drive a different sound, camera motion or splash.
+              </p>
+            </details>
+            <details>
+              <summary>Rendering</summary>
+              <p>
+                Three.js renders the scene through WebGL 2. Lantern adds shadows, light shafts, reflections
+                and temporal smoothing. Adaptive quality can lower the internal resolution on slower
+                devices. HDR output is optional on supported displays.
+              </p>
+            </details>
+            <details>
+              <summary>Benchmarks</summary>
+              <p>
+                Time a 15-second walk on your hardware. Run <code>npm run bench</code> from the engine
+                repository with Chrome installed. The
+                <a href="performance.html">recorded results and conditions</a> include frame intervals,
+                resolution, GPU and run-to-run variation.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section start" id="start">
+        <div class="section-top">
+          <h2>Build your own</h2>
+          <span>03 &nbsp;/&nbsp; Quickstart</span>
+        </div>
+        <div class="instructions">
+          <div>
+            <p>
+              Start with a small interactive gallery. Use Node.js 22.12 or newer and npm. For an existing
+              Three.js project, run <code>npm install @nyaughh/lantern</code>.
+            </p>
+            <a class="launch" href="https://www.npmjs.com/package/@nyaughh/lantern"
+              >View on npm <svg><use href="#out" /></svg
+            ></a>
+          </div>
+          <div>
+            <div class="commands">
+              <button id="copy-btn" aria-label="Copy commands" title="Copy commands">
+                <svg><use href="#copy" /></svg>
+              </button>
+              <pre><code id="snippet">npx @nyaughh/lantern my-world
+cd my-world
+npm install
+npm run dev</code></pre>
+              <span role="status" id="copied"></span>
+            </div>
+            <p>
+              Edit <code>examples/starter.ts</code> to change the
+              <a href="gallery/starter.html">starter gallery</a>. The engine source is yours to modify under
+              the <a href="license.txt">MIT license</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top"
+        >Lantern <small>v<!--version--></small></a
+      >
+      <nav aria-label="Resources">
+        <a href="engine.html">Engine guide</a><a href="credits.html">Credits</a
+        ><a href="https://github.com/Nyaughh/lantern"
+          >GitHub <svg><use href="#out" /></svg
+        ></a>
+      </nav>
+    </footer>
+    <dialog id="cinema" aria-label="Lantern engine film">
+      <button id="close" aria-label="Close film">
+        <svg viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4" /></svg></button
+      ><video
+        controls
+        playsinline
+        preload="none"
+        aria-label="Akane Shrine and Low Water, with wireframe comparisons and game sound effects"
+        src="media/film.mp4"
+      ></video>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "url": "http://127.0.0.1:4173/?map=pass&bench=1",
+  "chrome": "158.0.8127.108",
+  "discrete": false,
+  "quality": "high",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "dpr": 1,
+  "warmupSeconds": 3,
+  "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "draws": 33,
+  "triangles": 775112,
+  "minWidth": 1920,
+  "minHeight": 1080,
+  "peakDraws": 33,
+  "peakTriangles": 890302,
+  "frames": 1227,
+  "elapsedMs": 15004.1,
+  "maxBacklog": 6,
+  "fenceMs": 71.8,
+  "fps": 81.388,
+  "frameMs": {
+    "median": 12.5,
+    "p95": 16.7,
+    "p99": 16.7
+  },
+  "framesOver25ms": 0,
+  "errors": []
+}

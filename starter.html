@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="icon" href="data:,">
+<title>Meridian · Lantern</title>
+<style>
+  body { margin:0; background:#20282a; color:white; font:14px system-ui }
+  canvas { display:block; width:100vw; height:100dvh; cursor:grab }
+  canvas:active { cursor:grabbing }
+  footer { pointer-events:none; position:fixed; inset:auto 0 0; padding:60px 5vw 5vh; background:linear-gradient(transparent,#121716cc) }
+  h1 { margin:0 0 10px; font:normal clamp(32px,4vw,58px) Georgia,serif }
+  output { display:block; margin-top:5px; color:#ffdbac }
+</style>
+<canvas aria-label="Meridian sculpture pavilion"></canvas>
+<footer><h1>Meridian</h1><output></output></footer>
+<script type="module" src="./examples/starter.ts"></script>
+</html>
