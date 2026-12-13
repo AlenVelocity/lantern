@@ -1,4 +1,5 @@
 import { readFile, writeFile, copyFile, cp, mkdir, rm } from 'node:fs/promises'
+import { websiteHead } from './social.mjs'
 import { marked } from 'marked'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -32,7 +33,34 @@ await Promise.all([
   copyFile('node_modules/three/LICENSE', out + '/gallery/three-license.txt'),
 ])
 const page = await readFile('web/index.html', 'utf8')
-await writeFile(out + '/index.html', page.replace('<!--version-->', pkg.version))
+const home = websiteHead(
+  '',
+  'Lantern | Open-source engine for Three.js',
+  'Build first-person worlds in TypeScript and Three.js. Walk through Akane Shrine and Low Water, inspect the geometry and try the open-source engine.',
+)
+await writeFile(
+  out + '/index.html',
+  page.replace('<!--head-->', home).replace('<!--version-->', pkg.version),
+)
+
+const starter = out + '/gallery/starter.html'
+const gallery = await readFile(starter, 'utf8')
+const galleryHead = websiteHead(
+  'gallery/starter.html',
+  'Meridian | Lantern',
+  'Walk through a small sculpture pavilion in your browser. Meridian is the starter scene included with Lantern.',
+)
+await writeFile(starter, gallery.replace(/<title>.*?<\/title>/, galleryHead))
+
+const descriptions = {
+  engine:
+    'Set up a first-person scene in Three.js with Lantern. Learn how movement, lighting, audio and interactions fit together.',
+  performance:
+    'Explore frame times, GPU results and rendering settings for Lantern, then run the same benchmarks on your hardware.',
+  hdr: 'Learn how Lantern renders high dynamic range scenes and handles display capabilities in the browser.',
+  credits:
+    'Explore the software, textures, skies and typefaces used in Lantern and its two playable worlds.',
+}
 const manuals = {
   engine: 'Engine guide',
   performance: 'Benchmarks',
@@ -58,9 +86,9 @@ for (const [name, title] of Object.entries(manuals)) {
     )
     .join('')
   const html =
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-    title +
-    ' — Lantern</title><link rel="icon" href="data:,">' +
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    websiteHead(name + '.html', title + ' | Lantern', descriptions[name]) +
+    '<link rel="icon" href="data:,">' +
     fontPreloads +
     '<link rel="stylesheet" href="style.css"></head><body class="manual" id="top"><header><a href="./">Lantern</a><a href="https://github.com/Nyaughh/lantern">GitHub ↗</a></header><main><nav aria-label="Documentation">' +
     links +

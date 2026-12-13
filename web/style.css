@@ -99,7 +99,9 @@ svg {
   padding: clamp(25px, 4.7vh, 65px) var(--side) clamp(36px, 6.9vh, 88px);
 }
 .footage,
-.footage video,
+.reel,
+.reel img,
+.reel video,
 .footage::after {
   position: absolute;
   inset: 0;
@@ -110,13 +112,21 @@ svg {
   z-index: -1;
   overflow: hidden;
 }
-.footage video {
+.reel img,
+.reel video {
   object-fit: cover;
   object-position: 60% 50%;
+}
+.reel {
   opacity: 0;
   transition: opacity 0.72s;
 }
-.footage video.current {
+.reel video {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.reel.current,
+.reel video.playing {
   opacity: 1;
 }
 .footage::after {
@@ -565,7 +575,8 @@ dialog video {
   .source {
     padding: 12px 14px;
   }
-  .footage video {
+  .reel img,
+  .reel video {
     object-position: 64% center;
   }
   .lead {

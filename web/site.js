@@ -9,6 +9,11 @@ let paused = reduce.matches || navigator.connection?.saveData
 let visible = true
 let active = 0
 
+for (const reel of reels) {
+  reel.addEventListener('playing', () => reel.classList.add('playing'))
+  reel.addEventListener('pause', () => reel.classList.remove('playing'))
+}
+
 function labelMotion() {
   motion.title = paused ? 'Play background' : 'Pause background'
   motion.setAttribute('aria-label', motion.title)
@@ -38,8 +43,9 @@ function choose(index) {
   link.href = 'https://3d.lh3k.dev/?map=' + current.dataset.map
   link.setAttribute('aria-label', 'Play ' + current.lastChild.textContent.trim())
   reels.forEach((v, i) => {
-    if (i === active && !v.poster) v.poster = v.dataset.poster
-    v.classList.toggle('current', i === active)
+    const still = v.previousElementSibling
+    if (i === active && !still.srcset) still.srcset = still.dataset.srcset
+    v.parentElement.classList.toggle('current', i === active)
     scenes[i].setAttribute('aria-pressed', String(i === active))
   })
   sync()

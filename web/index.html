@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#10110e" />
-    <title>Lantern — Open-source engine for Three.js</title>
-    <meta
-      name="description"
-      content="A first-person engine built on Three.js. Walk through Akane Shrine and Low Water, inspect the geometry, and start building with the MIT-licensed TypeScript engine."
-    />
+    <!--head-->
     <link rel="icon" href="data:," />
-    <link rel="preload" as="image" href="media/forest.webp" />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="media/forest.webp 1920w, media/forest-4k.webp 3840w"
+      imagesizes="(max-width: 820px) 100vw, max(100vw, 178vh)"
+    />
     <link rel="preload" as="font" type="font/woff2" href="fonts/anton.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="fonts/oswald.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="fonts/manrope.woff2" crossorigin />
@@ -33,23 +34,24 @@
     <main>
       <section class="hero" id="top" aria-label="Lantern engine">
         <div class="footage" aria-hidden="true">
-          <video
-            class="current"
-            poster="media/forest.webp"
-            muted
-            playsinline
-            loop
-            preload="none"
-            data-src="media/forest.mp4"
-          ></video>
-          <video
-            muted
-            playsinline
-            loop
-            preload="none"
-            data-poster="media/marine.webp"
-            data-src="media/marine.mp4"
-          ></video>
+          <div class="reel current">
+            <img
+              src="media/forest-4k.webp"
+              srcset="media/forest.webp 1920w, media/forest-4k.webp 3840w"
+              sizes="(max-width: 820px) 100vw, max(100vw, 178vh)"
+              fetchpriority="high"
+              alt=""
+            />
+            <video muted playsinline loop preload="none" data-src="media/forest.mp4"></video>
+          </div>
+          <div class="reel">
+            <img
+              data-srcset="media/marine.webp 1920w, media/marine-4k.webp 3840w"
+              sizes="(max-width: 820px) 100vw, max(100vw, 178vh)"
+              alt=""
+            />
+            <video muted playsinline loop preload="none" data-src="media/marine.mp4"></video>
+          </div>
         </div>
         <header>
           <nav aria-label="Main">
@@ -98,9 +100,12 @@
             <a href="https://3d.lh3k.dev/?map=shrine"
               ><div class="image">
                 <img
-                  src="media/pagoda.webp"
-                  width="1440"
-                  height="810"
+                  src="media/pagoda-4k.webp"
+                  srcset="media/pagoda.webp 1440w, media/pagoda-4k.webp 3840w"
+                  sizes="(max-width: 820px) 92vw, min(88vw, 1640px)"
+                  width="3840"
+                  height="2160"
+                  decoding="async"
                   loading="lazy"
                   alt="A stone lantern on the path to the pagoda"
                 /><span
@@ -118,9 +123,12 @@
             <a href="https://3d.lh3k.dev/?map=hall"
               ><div class="image">
                 <img
-                  src="media/sun.webp"
-                  width="1440"
-                  height="810"
+                  src="media/sun-4k.webp"
+                  srcset="media/sun.webp 1440w, media/sun-4k.webp 3840w"
+                  sizes="(max-width: 820px) 92vw, min(88vw, 1640px)"
+                  width="3840"
+                  height="2160"
+                  decoding="async"
                   loading="lazy"
                   alt="Sunlight reflected in a tidal pool at the marine station"
                 /><span
@@ -143,13 +151,26 @@
         </div>
         <div class="inspect" style="--cut: 34%">
           <img
-            src="media/final.webp"
-            width="1440"
-            height="810"
+            src="media/final-4k.webp"
+            srcset="media/final.webp 1440w, media/final-4k.webp 3840w"
+            sizes="(max-width: 820px) 92vw, min(176vw, 3280px)"
+            width="3840"
+            height="2160"
+            decoding="async"
             loading="lazy"
             alt="A sunlit path lined with red maples at Akane Shrine"
           />
-          <img class="wire" src="media/final-mesh.webp" width="1440" height="810" loading="lazy" alt="" />
+          <img
+            class="wire"
+            src="media/final-mesh-4k.webp"
+            srcset="media/final-mesh.webp 1440w, media/final-mesh-4k.webp 3840w"
+            sizes="(max-width: 820px) 92vw, min(176vw, 3280px)"
+            width="3840"
+            height="2160"
+            decoding="async"
+            loading="lazy"
+            alt=""
+          />
           <div class="slider">
             <i
               ><svg><use href="#handle" /></svg
