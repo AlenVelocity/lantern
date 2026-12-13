@@ -101,3 +101,30 @@ Use [Gait](../src/gait.ts) to synchronize audio, camera motion and contact effec
 ## Regression checks
 
 `npm test` covers [map transitions](../test/director.test.ts) and [reflection culling and camera reprojection](../test/reflection.test.ts). For changes to rendering or simulation, compare the same camera path on both revisions. See [performance measurements](performance.md) for test conditions and limitations.
+
+## Using an existing Three.js camera
+
+Import `Pipeline` and `Lighting` from `@nyaughh/lantern` when the host owns movement,
+the perspective camera and the frame loop. Use a dedicated renderer with the canvas
+as its output. Resize the pipeline with the internal drawing dimensions whenever they change.
+
+```ts
+const light = new Lighting()
+const pipeline = new Pipeline(renderer, light)
+pipeline.resize(canvas.width, canvas.height)
+pipeline.temporal = true
+pipeline.closeUp.value = 0.6
+pipeline.setFocusRange(4, 12)
+
+function draw(cut: boolean) {
+  if (cut) pipeline.resetHistory()
+  light.refresh(renderer, scene)
+  pipeline.render(renderer, scene, camera)
+}
+```
+
+The two distances in metres mark the start and end of the transition to full
+background blur along the view axis. The defaults are 0.53 and 1.56.
+Set the strength to zero to skip the blur pass. Reset history once before the
+first frame of a new shot, including teleports. Leave history intact during
+continuous motion. Dispose both the pipeline and lighting when done.

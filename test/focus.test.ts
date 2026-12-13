@@ -102,3 +102,36 @@ test('close focus follows temporal color, camera depth and internal resolution',
   pipeline.dispose()
   light.dispose()
 })
+
+test('a host camera can change focus distance and cut without blending the previous shot', () => {
+  const { renderer, pipeline, scene, eye, light } = setup()
+  for (const pair of [[0, 1], [2, 2], [3, 1], [1, Infinity], [NaN, 1]])
+    assert.throws(() => pipeline.setFocusRange(pair[0], pair[1]), RangeError)
+  pipeline.setFocusRange(4, 12)
+  pipeline.closeUp.value = 1
+  pipeline.temporal = true
+  const history: boolean[] = []
+  const shifts: number[][] = []
+  renderer.render = (subject) => {
+    if (!(subject instanceof Mesh)) return
+    const u = (subject.material as ShaderMaterial).uniforms
+    if (u.valid) {
+      history.push(u.valid.value)
+      shifts.push(u.sampleShift.value.toArray())
+    }
+    if (u.focusPlanes) {
+      const project = (d: number) => (eye.far / (eye.far - eye.near)) * (1 - eye.near / d)
+      assert.deepEqual(u.focusPlanes.value.toArray(), [project(4), project(12)])
+    }
+  }
+  pipeline.render(renderer, scene, eye)
+  pipeline.render(renderer, scene, eye)
+  pipeline.resetHistory()
+  eye.near = 0.2
+  eye.updateProjectionMatrix()
+  pipeline.render(renderer, scene, eye)
+  assert.deepEqual(history, [false, true, false])
+  assert.deepEqual(shifts[2], shifts[0])
+  pipeline.dispose()
+  light.dispose()
+})

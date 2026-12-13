@@ -253,6 +253,22 @@ export class Pipeline {
   readonly optics = { value: 0 }
   /** Optional first-person close focus, from zero (off) to one. */
   readonly closeUp = { value: 0 }
+  private focusStart = 0.53
+  private focusEnd = 1.56
+
+  /** Positive distances along the view axis where background blur starts and reaches full strength. */
+  setFocusRange(start: number, end: number) {
+    if (!(start > 0 && end > start && Number.isFinite(end)))
+      throw new RangeError('Expected finite focus distances with 0 < start < end')
+    this.focusStart = start
+    this.focusEnd = end
+  }
+
+  /** Invalidate temporal samples before rendering a discontinuous camera or scene change. */
+  resetHistory() {
+    this.resolve.reset()
+  }
+
   private readonly focusPlanes = new Vector2()
   private readonly focusRadius = { value: 0 }
   private readonly sunNDC = { value: new Vector3() }
@@ -387,7 +403,7 @@ export class Pipeline {
       // Project camera-space distances to the perspective depth texture.
       const { near, far } = camera
       const scale = far / (far - near)
-      this.focusPlanes.set(scale * (1 - near / 0.53), scale * (1 - near / 1.56))
+      this.focusPlanes.set(scale * (1 - near / this.focusStart), scale * (1 - near / this.focusEnd))
       this.focusPass.uniforms.hdr.value = source
       this.quad.material = this.focusPass
       renderer.setRenderTarget(this.focusTarget)
