@@ -548,6 +548,7 @@ dialog::backdrop {
 dialog video {
   display: block;
   width: min(92vw, 150vh);
+  height: auto;
   aspect-ratio: 16/9;
 }
 #close {
