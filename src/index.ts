@@ -238,3 +238,4 @@ export class World {
 export * from './director.js'
 export * from './gait.js'
 export * from './menu-sound.js'
+export * from './foliage.js'

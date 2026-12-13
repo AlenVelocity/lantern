@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind study · Lantern</title>
+<style>
+body { margin: 0; background: #243526; color: white; font: 16px system-ui }
+canvas { display: block; width: 100vw; height: 100dvh }
+label { position: fixed; bottom: 6vh; left: 5vw; display: flex; gap: 1em; align-items: center; text-shadow: 0 1px 4px #000 }
+input { accent-color: #ffde94 }
+</style>
+<canvas aria-label="A rolling meadow in the evening breeze"></canvas>
+<label>Wind speed <input type="range" min="0" max="2" step="0.05" value="1"></label>
+<script type="module" src="./examples/foliage.ts"></script>
+</html>

@@ -5,6 +5,6 @@ export default defineConfig({
   build: {
     outDir: 'gallery',
     target: 'es2022',
-    rollupOptions: { input: ['starter.html'] },
+    rollupOptions: { input: ['starter.html', 'foliage.html'] },
   },
 })
