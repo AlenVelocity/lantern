@@ -121,3 +121,30 @@ Patch dimensions, bend and ground height are in metres. The ground callback rece
 Use `foliagePatch(count, material, place, segments, padding)` for authored plants. The callback receives the instance index, an identity matrix and a white tint. Write the matrix translation at the stem, with X spanning its width and Y spanning its height. The values are copied immediately. Supply an sRGB RGBA texture as `map` for cutout leaves instead of tapered blades. The shader uses vertex tint, forward light transmission and scene fog. It does not sample the shadow map or cast animated shadows. Use simplified static casters for cached lighting.
 
 Padding expands the bounding sphere in local metres. Allow at least `1.31 * abs(bend) * wind.velocity.value.length()` divided by the smallest world scale of the patch. The default is one metre. Dispose detached patches, their geometry and any owned materials and textures after their final use.
+
+## Using an existing Three.js camera
+
+Import `Pipeline` and `Lighting` from `@nyaughh/lantern` when the host owns movement,
+the perspective camera and the frame loop. Use a dedicated renderer with the canvas
+as its output. Resize the pipeline with the internal drawing dimensions whenever they change.
+
+```ts
+const light = new Lighting()
+const pipeline = new Pipeline(renderer, light)
+pipeline.resize(canvas.width, canvas.height)
+pipeline.temporal = true
+pipeline.closeUp.value = 0.6
+pipeline.setFocusRange(4, 12)
+
+function draw(cut: boolean) {
+  if (cut) pipeline.resetHistory()
+  light.refresh(renderer, scene)
+  pipeline.render(renderer, scene, camera)
+}
+```
+
+The two distances in metres mark the start and end of the transition to full
+background blur along the view axis. The defaults are 0.53 and 1.56.
+Set the strength to zero to skip the blur pass. Reset history once before the
+first frame of a new shot, including teleports. Leave history intact during
+continuous motion. Dispose both the pipeline and lighting when done.
