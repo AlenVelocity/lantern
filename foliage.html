@@ -4,12 +4,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wind study · Lantern</title>
 <style>
-body { margin: 0; background: #243526; color: white; font: 16px system-ui }
+body { margin: 0; background: #151924; color: #ffead5; font: 15px system-ui }
 canvas { display: block; width: 100vw; height: 100dvh }
-label { position: fixed; bottom: 6vh; left: 5vw; display: flex; gap: 1em; align-items: center; text-shadow: 0 1px 4px #000 }
-input { accent-color: #ffde94 }
+aside { position: fixed; bottom: 5vh; left: 4vw; right: 4vw; width: fit-content; padding: .7em 1em; display: flex; flex-wrap: wrap; gap: .5em 1.4em; background: #130f18df; border-radius: .45em }
+label { display:flex; gap:.5em; align-items:center }
+input { accent-color: #ffcf87 }
+select { font: inherit; color: inherit; background: #312636; padding: .25em; border: 0; border-radius: .2em }
 </style>
-<canvas aria-label="A rolling meadow in the evening breeze"></canvas>
-<label>Wind speed <input type="range" min="0" max="2" step="0.05" value="1"></label>
+<canvas aria-label="A signal lamp overlooking a pine forest at sunset"></canvas>
+<aside aria-label="Scene controls">
+  <label><input type="checkbox" id="field" checked>Meadow</label>
+  <label>Focus <select id="focus">
+    <option value="off">Off</option>
+    <option value="near">First person</option>
+    <option value="lamp">Lamp</option>
+  </select></label>
+  <label>Wind speed <input type="range" id="wind" min="0" max="2" step="0.05" value="1"></label>
+</aside>
 <script type="module" src="./examples/foliage.ts"></script>
 </html>

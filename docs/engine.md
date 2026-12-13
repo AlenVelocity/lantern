@@ -110,7 +110,9 @@ Use [Gait](../src/gait.ts) to synchronize audio, camera motion and contact effec
 
 ## Wind and foliage
 
-Run `npm run dev` and visit `/foliage.html` for a terrain-following meadow with a wind speed control. Share one wind object across patches and advance it once per frame, including when the same scene renders into a mirror.
+Run `npm run dev` and visit `/foliage.html`. Toggle the meadow to see how the grass follows the ridge. The grass, oats and poppies share the same gusts and bend by different amounts. Set the wind speed to zero to check the roots. Switch focus from **First person** to **Lamp** to keep the lamp sharp while blurring the distant trees.
+
+Advance the shared wind once per frame, including when the same scene renders into a mirror.
 
 ```ts
 import { Wind, foliageMaterial, meadow } from '@nyaughh/lantern'
